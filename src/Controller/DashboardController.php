@@ -4,50 +4,13 @@ namespace App\Controller;
 
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
-use Symfony\Component\Routing\Attribute\Route;
-use App\Repository\PartRepository;
-use App\Repository\RepairRecordRepository;
-use App\Repository\DeliveryRepository;
-use App\Repository\CategoryRepository;
+use Symfony\Component\Routing\Annotation\Route;
 
-final class DashboardController extends AbstractController
+class DashboardController extends AbstractController
 {
-    #[Route('/dashboard', name: 'app_dashboard_index', methods: ['GET'])]
-    public function dashboardIndex(
-        PartRepository $partRepository,
-        RepairRecordRepository $repairRecordRepository,
-        DeliveryRepository $deliveryRepository,
-        CategoryRepository $categoryRepository
-    ): Response {
-
-        // ✅ Dashboard data counts
-        $partsCount = $partRepository->count([]);
-        $categoriesCount = $categoryRepository->count([]);
-        $deliveriesCount = $deliveryRepository->count([]);
-        $repairsCount = $repairRecordRepository->count([]);
-
-        // ✅ Example recent activity
-        $recentActivity = [
-            [
-                'date' => new \DateTime('-1 day'),
-                'action' => 'Added new part',
-                'entity' => 'Part',
-                'user' => 'Admin',
-            ],
-            [
-                'date' => new \DateTime('-2 days'),
-                'action' => 'Updated repair record',
-                'entity' => 'Repair',
-                'user' => 'Admin',
-            ],
-        ];
-
-        return $this->render('dashboard/index.html.twig', [
-            'parts_count' => $partsCount,
-            'categories_count' => $categoriesCount,
-            'deliveries_count' => $deliveriesCount,
-            'repairs_count' => $repairsCount,
-            'recent_activity' => $recentActivity,
-        ]);
-    }
+  #[Route('/dashboard', name: 'dashboard')]
+  public function index(): Response
+  {
+    return $this->render('dashboard.html.twig');
+  }
 }

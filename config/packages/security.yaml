@@ -1,14 +1,20 @@
 security:
     password_hashers:
-        Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface: 'auto'
+        Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface: "auto"
+
+    role_hierarchy:
+        ROLE_ADMIN: [ROLE_USER]
 
     providers:
         in_memory:
             memory:
                 users:
-                    testuser:
-                        password: null
-                        roles: ['ROLE_USER']
+                    admin:
+                        password: "$2y$13$XUxEGY1m0Ww..IkJsLjbresEVvZxW0NYZTp9O/KMwT17TyWj.EOh6"
+                        roles: ["ROLE_ADMIN"]
+                    user:
+                        password: "$2y$13$XUxEGY1m0Ww..IkJsLjbresEVvZxW0NYZTp9O/KMwT17TyWj.EOh6"
+                        roles: ["ROLE_USER"]
 
     firewalls:
         dev:
@@ -18,7 +24,7 @@ security:
         main:
             lazy: true
             provider: in_memory
-            # no login configured yet
-
+            http_basic: ~
+    
     access_control:
         - { path: ^/dashboard, roles: ROLE_USER }

@@ -1,48 +1,21 @@
-{# templates/base.html.twig #}
 <!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" type="image/png" href="{{asset('image/logo.png')}}">
-    <title>{% block title %}Three D Cellshop{% endblock %}</title>
-    {{ encore_entry_link_tags('app') }}
-
-    {# TailwindCSS CDN #}
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>
+      {% block title %}
+        My Symfony CRUD
+      {% endblock %}
+    </title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet" />
     <script src="https://cdn.tailwindcss.com"></script>
-
-    {# Optional Tailwind customization #}   
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        brand: {
-                            DEFAULT: '#FF000D',
-                            dark: '#CC000A',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-</head>
-<body class="text-gray-800">
-     <link rel="stylesheet" href="https://cdn.datatables.net/2.3.4/css/dataTables.dataTables.css" />
-     <script src="https://cdn.datatables.net/2.3.4/js/dataTables.js"></script>
-
-
-   {% include '_navbar.html.twig' %}
-
-    <!-- MAIN CONTENT -->
-    <main class="min-h-screen">
-        {% block body %}{% endblock %}
-    </main>
-
-     {% include '_footer.html.twig' %}
-
-   {{ encore_entry_link_tags('app') }}
-   {{ encore_entry_script_tags('app') }}
-
-</body>
+    {% block stylesheets %}
+    {% endblock %}
+  </head>
+  <body class="bg-gray-100 text-gray-900">
+    <div class="container mx-auto p-6">
+      {% block body %}
+      {% endblock %}
+    </div>
+  </body>
 </html>
